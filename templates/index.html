@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendRadar 历史归档</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --hover-color: #0056b3;
+            --bg-color: #f8f9fa;
+            --line-color: #e9ecef;
+            --card-bg: #ffffff;
+            --text-main: #343a40;
+            --text-sub: #6c757d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 头部区域 */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+        }
+
+        /* 搜索框 */
+        .search-box {
+            margin: 30px auto;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--line-color);
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+        }
+
+        /* 时间轴容器 */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        /* 垂直贯穿线 */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            bottom: 0;
+            width: 4px;
+            background: var(--line-color);
+            border-radius: 2px;
+        }
+
+        .timeline-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* 单个卡片项 */
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 20px;
+            opacity: 0;
+            animation: slideIn 0.5s ease forwards;
+        }
+
+        /* 时间轴上的圆点 */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            /* 根据 padding 调整 */
+            top: 20px;
+            width: 16px;
+            height: 16px;
+            background: var(--card-bg);
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        /* 鼠标悬停时的圆点效果 */
+        .timeline-item:hover::before {
+            background: var(--primary-color);
+            transform: scale(1.2);
+            box-shadow: 0 0 0 6px rgba(0, 123, 255, 0.1);
+        }
+
+        /* 卡片链接 */
+        .report-card {
+            display: block;
+            background: var(--card-bg);
+            padding: 20px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .report-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 123, 255, 0.2);
+        }
+
+        .date-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .arrow-icon {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            opacity: 0.5;
+            transition: transform 0.3s;
+        }
+
+        .report-card:hover .arrow-icon {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .tag-latest {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            vertical-align: middle;
+            margin-left: 10px;
+            font-weight: normal;
+        }
+
+        /* 动画 */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .timeline {
+                padding-left: 20px;
+            }
+
+            .timeline-item::before {
+                left: -26px;
+                width: 12px;
+                height: 12px;
+                top: 22px;
+            }
+
+            .date-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 空状态 */
+        .no-result {
+            text-align: center;
+            color: var(--text-sub);
+            padding: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>热点新闻</h1>
+            <div class="subtitle">每日趋势追踪与汇总</div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="搜索日期 (例如: 11月29日)">
+            </div>
+        </header>
+
+        <div class="timeline">
+            <ul class="timeline-list" id="reportList">
+                {% for item in dates %}
+                <li class="timeline-item" data-date="{{ item.dir_name }}">
+                    <a href="/report/{{ item.dir_name }}" class="report-card">
+                        <span class="date-text">
+                            {{ item.dir_name }}
+                            <!-- 只有针对列表第一项（最新项）显示 NEW 标签 -->
+                            {% if loop.first %}
+                            <span class="tag-latest">最新</span>
+                            {% endif %}
+                        </span>
+                        <span class="arrow-icon">→</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+            <div id="noResult" class="no-result">未找到相关日期的归档</div>
+        </div>
+    </div>
+
+    <!-- 简单的 JS 搜索逻辑 -->
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function (e) {
+            const searchText = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.timeline-item');
+            let hasResult = false;
+
+            items.forEach(item => {
+                const dateText = item.getAttribute('data-date').toLowerCase();
+                if (dateText.includes(searchText)) {
+                    item.style.display = 'block';
+                    hasResult = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // 控制空状态显示
+            document.getElementById('noResult').style.display = hasResult ? 'none' : 'block';
+        });
+
+        // 简单的交错动画延迟设置，让列表一项一项出来
+        document.querySelectorAll('.timeline-item').forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.05}s`;
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+[package]
+name = "TrendRadar-web"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Web 框架
+axum = "0.7"
+# 异步运行时
+tokio = { version = "1", features = ["full"] }
+# 模板引擎 (编译时检查 HTML)
+askama = "0.12"
+# 序列化 (用于模板数据)
+serde = { version = "1", features = ["derive"] }
+# 日期处理
+chrono = "0.4"
+# 错误追踪与日志
+tracing = "0.1"
+tracing-subscriber = "0.3"
+# MIME 类型推断
+mime_guess = "2"
+dotenvy = "0.15"
